@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee Jones Logo">
+  <!-- Coffee bean base -->
+  <defs>
+    <linearGradient id="beanGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B4513" />
+      <stop offset="100%" stop-color="#5D3416" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(32,32)">
+    <!-- Bean shape -->
+    <path d="M 0 -26 C 13 -26 22 -16 22 0 C 22 16 13 26 0 26 C -13 26 -22 16 -22 0 C -22 -16 -13 -26 0 -26 Z" fill="url(#beanGrad)" />
+    <!-- Bean seam -->
+    <path d="M -4 -22 C 4 -12 4 12 -4 22" stroke="#F5F5F5" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/>
+  </g>
+  <!-- CJ letters -->
+  <g font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="18" fill="#FFFFFF" text-anchor="middle">
+    <text x="32" y="37">CJ</text>
+  </g>
+</svg>

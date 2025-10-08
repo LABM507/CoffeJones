@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffee Jones - Café de Calidad Premium</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-cj.svg">
+  <link rel="shortcut icon" href="./assets/logo-cj.svg">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  
+  <script>
+    // Favicon PNG fallback (for browsers that prefer PNG over SVG)
+    (function generatePngFavicon() {
+      const svgPath = './assets/logo-cj.svg';
+      try {
+        fetch(svgPath)
+          .then(r => r.ok ? r.text() : Promise.reject())
+          .then(svg => {
+            const img = new Image();
+            const blob = new Blob([svg], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            img.onload = function () {
+              const canvas = document.createElement('canvas');
+              canvas.width = 32; canvas.height = 32;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, 32, 32);
+              const pngUrl = canvas.toDataURL('image/png');
+              let link = document.querySelector('link[rel="icon"][type="image/png"]');
+              if (!link) {
+                link = document.createElement('link');
+                link.rel = 'icon';
+                link.type = 'image/png';
+                document.head.appendChild(link);
+              }
+              link.href = pngUrl;
+              URL.revokeObjectURL(url);
+            };
+            img.src = url;
+          })
+          .catch(() => {});
+      } catch (e) { /* noop */ }
+    })();
+  </script>
+  
+  <style id="app-style">
+    :root {
+      --primary: #8B4513;
+      --secondary: #D2B48C;
+      --tertiary: #F5DEB3;
+      --dark: #3C2415;
+      --light: #FFF8E7;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--dark);
+      background-color: var(--light);
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .hero {
+      background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://cdn.pixabay.com/photo/2017/09/04/18/39/coffee-2714970_1280.jpg');
+      background-size: cover;
+      background-position: center;
+      min-height: 80vh;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      background-color: var(--dark);
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-secondary:hover {
+      background-color: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+    
+    .card {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .category-tab {
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+    
+    .category-tab.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    .category-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background-color: var(--primary);
+    }
+    
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background-color: white;
+      box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+      z-index: 50;
+      transition: right 0.3s ease;
+    }
+    
+    .cart-sidebar.open {
+      right: 0;
+    }
+    
+    .cart-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    /* Mobile Menu Styles */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      left: -100%;
+      width: 80%;
+      max-width: 300px;
+      height: 100vh;
+      background-color: var(--light);
+      z-index: 50;
+      transition: left 0.3s ease;
+      padding: 2rem;
+    }
+    
+    .mobile-menu.open {
+      left: 0;
+    }
+    
+    .mobile-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .mobile-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .checkout-form { display: none; }
+    .checkout-form.active { display: block; }
+    .payment-method { display: none; }
+    .payment-method.active { display: block; }
+
+    .insta-post { position: relative; border-radius: 8px; overflow: hidden; }
+    .insta-post .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.4); opacity: 0; transition: opacity 0.3s ease; display: flex; align-items: center; justify-content: center; }
+    .insta-post:hover .overlay { opacity: 1; }
+
+    .swiper-pagination-bullet-active { background-color: var(--primary) !important; }
+    .swiper-button-next, .swiper-button-prev { color: var(--primary) !important; }
+
+    .loading-spinner { border: 4px solid rgba(255, 255, 255, 0.3); border-radius: 50%; border-top: 4px solid var(--primary); width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+  </style>
+</head>
+<body x-data="app()">
+  <!-- Navigation -->
+  <nav class="fixed w-full bg-white bg-opacity-95 shadow-md z-30">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center">
+        <button @click="toggleMobileMenu" class="lg:hidden mr-3 text-gray-700 focus:outline-none">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+        <a href="#" class="flex items-center">
+          <img src="./assets/logo-cj.svg" class="h-8 w-8 mr-2" alt="Coffee Jones Logo">
+          <span class="text-xl font-bold text-[#8B4513]">Coffee Jones</span>
+        </a>
+      </div>
+      
+      <!-- Desktop Navigation -->
+      <div class="hidden lg:flex items-center space-x-8">
+        <a href="#" class="text-gray-700 hover:text-[#8B4513]">Inicio</a>
+        <a href="#menu" class="text-gray-700 hover:text-[#8B4513]">Menú</a>
+        <a href="#about" class="text-gray-700 hover:text-[#8B4513]">Nosotros</a>
+        <a href="#social" class="text-gray-700 hover:text-[#8B4513]">Social</a>
+        <a href="#contact" class="text-gray-700 hover:text-[#8B4513]">Contacto</a>
+      </div>
+      
+      <button @click="toggleCart" class="relative">
+        <i class="fas fa-shopping-bag text-xl text-[#8B4513]"></i>
+        <span 
+          x-show="cartItems.length > 0"
+          x-text="cartItems.reduce((sum, item) => sum + item.quantity, 0)"
+          class="absolute -top-2 -right-2 bg-[#8B4513] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
+        </span>
+      </button>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-overlay" :class="{'open': mobileMenuOpen}" @click="mobileMenuOpen = false"></div>
+  <div class="mobile-menu" :class="{'open': mobileMenuOpen}">
+    <div class="flex justify-between items-center mb-8">
+      <span class="text-xl font-bold text-[#8B4513]">Coffee Jones</span>
+      <button @click="mobileMenuOpen = false" class="text-gray-700 focus:outline-none">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+    </div>
+    
+    <div class="flex flex-col space-y-4">
+      <a href="#" @click="mobileMenuOpen = false" class="text-gray-700 hover:text-[#8B4513] py-2 border-b border-gray-200">Inicio</a>
+      <a href="#menu" @click="mobileMenuOpen = false" class="text-gray-700 hover:text-[#8B4513] py-2 border-b border-gray-200">Menú</a>
+      <a href="#about" @click="mobileMenuOpen = false" class="text-gray-700 hover:text-[#8B4513] py-2 border-b border-gray-200">Nosotros</a>
+      <a href="#social" @click="mobileMenuOpen = false" class="text-gray-700 hover:text-[#8B4513] py-2 border-b border-gray-200">Social</a>
+      <a href="#contact" @click="mobileMenuOpen = false" class="text-gray-700 hover:text-[#8B4513] py-2 border-b border-gray-200">Contacto</a>
+    </div>
+    
+    <div class="mt-8">
+      <h4 class="font-medium mb-2">Síguenos</h4>
+      <div class="flex space-x-4">
+        <a href="#" class="text-[#8B4513] hover:opacity-75"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="text-[#8B4513] hover:opacity-75"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="text-[#8B4513] hover:opacity-75"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Shopping Cart -->
+  <div class="cart-overlay" :class="{'open': cartOpen}" @click="cartOpen = false"></div>
+  <div class="cart-sidebar" :class="{'open': cartOpen}">
+    <div class="p-6 h-full flex flex-col">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">Tu Carrito</h2>
+        <button @click="cartOpen = false" class="text-gray-500 hover:text-gray-700"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <div x-show="orderPlaced" class="flex-grow flex flex-col items-center justify-center text-center">
+        <div class="bg-green-100 text-green-800 p-4 rounded-full mb-4"><i class="fas fa-check-circle text-4xl"></i></div>
+        <h3 class="text-2xl font-bold mb-2">¡Pedido Recibido!</h3>
+        <p class="text-gray-600 mb-4">Tu número de orden es: <span x-text="orderNumber" class="font-bold"></span></p>
+        <div class="bg-gray-100 w-full p-4 rounded-lg mb-6">
+          <h4 class="font-bold mb-2">Resumen del Pedido:</h4>
+          <template x-for="(item, index) in cartItems" :key="index">
+            <div class="flex justify-between py-1">
+              <span x-text="`${item.quantity}x ${item.name}` "></span>
+              <span x-text="`$${(item.price * item.quantity).toFixed(2)}` "></span>
+            </div>
+          </template>
+          <div class="border-t border-gray-300 mt-2 pt-2 font-bold flex justify-between">
+            <span>Total:</span>
+            <span x-text="`$${subtotal.toFixed(2)}` "></span>
+          </div>
+        </div>
+        <button @click="resetOrder" class="btn-primary w-full py-3 px-6 rounded-lg font-medium">Volver al Inicio</button>
+      </div>
+      
+      <div x-show="!orderPlaced && !orderProcessing" class="flex-grow overflow-auto">
+        <div x-show="cartItems.length === 0" class="flex flex-col items-center justify-center h-full text-gray-500">
+          <i class="fas fa-shopping-bag text-5xl mb-4"></i>
+          <p>Tu carrito está vacío</p>
+          <button @click="cartOpen = false" class="mt-4 text-[#8B4513] hover:underline">Continuar comprando</button>
+        </div>
+        
+        <div x-show="cartItems.length > 0" class="space-y-4">
+          <template x-for="(item, index) in cartItems" :key="index">
+            <div class="flex border-b border-gray-200 pb-4">
+              <img :src="item.image" class="w-20 h-20 object-cover rounded-lg" :alt="item.name">
+              <div class="ml-4 flex-grow">
+                <div class="flex justify-between">
+                  <h4 class="font-medium" x-text="item.name"></h4>
+                  <button @click="removeFromCart(index)" class="text-gray-400 hover:text-red-500"><i class="fas fa-trash-alt"></i></button>
+                </div>
+                <p class="text-gray-500 text-sm" x-text="item.description"></p>
+                <div class="flex justify-between mt-2">
+                  <div class="flex items-center border border-gray-300 rounded">
+                    <button @click="updateQuantity(index, -1)" class="px-2 py-1 text-gray-500">-</button>
+                    <span class="px-2" x-text="item.quantity"></span>
+                    <button @click="updateQuantity(index, 1)" class="px-2 py-1 text-gray-500">+</button>
+                  </div>
+                  <p class="font-medium" x-text="`$${(item.price * item.quantity).toFixed(2)}` "></p>
+                </div>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+      
+      <div x-show="orderProcessing" class="flex-grow flex flex-col items-center justify-center">
+        <div class="loading-spinner mb-4"></div>
+        <p class="text-gray-600">Procesando tu pedido...</p>
+      </div>
+      
+      <div x-show="!orderPlaced && !orderProcessing && cartItems.length > 0" class="pt-4 mt-auto border-t border-gray-200">
+        <div class="flex justify-between mb-4">
+          <span class="font-medium">Subtotal</span>
+          <span class="font-medium" x-text="`$${subtotal.toFixed(2)}` "></span>
+        </div>
+        
+        <div class="mb-4">
+          <label class="block mb-2">Método de entrega</label>
+          <div class="flex space-x-4">
+            <label class="flex items-center">
+              <input type="radio" name="delivery" value="pickup" x-model="deliveryMethod" class="mr-2">
+              <span>Recoger</span>
+            </label>
+            <label class="flex items-center">
+              <input type="radio" name="delivery" value="delivery" x-model="deliveryMethod" class="mr-2">
+              <span>Entrega a domicilio</span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="mb-4" x-show="deliveryMethod === 'delivery'">
+          <label class="block mb-2">Dirección de entrega</label>
+          <input x-model="customer.address" type="text" placeholder="Dirección completa" class="w-full p-2 border border-gray-300 rounded">
+        </div>
+
+        <div class="mb-4">
+          <label class="block mb-2">Datos</label>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <input x-model="customer.name" type="text" placeholder="Nombre" class="p-2 border border-gray-300 rounded">
+            <input x-model="customer.phone" type="tel" placeholder="Teléfono" class="p-2 border border-gray-300 rounded">
+          </div>
+        </div>
+        
+        <div class="mb-4">
+          <label class="block mb-2">Método de pago</label>
+          <div class="flex flex-col space-y-2">
+            <label class="flex items-center p-3 border border-gray-300 rounded" :class="{'border-[#8B4513]': paymentMethod === 'credit_card'}">
+              <input type="radio" name="payment" value="credit_card" @click="setPaymentMethod('credit_card')" class="mr-2">
+              <span>Tarjeta de Crédito</span>
+            </label>
+            
+            <div x-show="paymentMethod === 'credit_card'" class="p-4 bg-gray-50 rounded-lg space-y-3 mt-2">
+              <input x-model="paymentData.cardNumber" type="text" placeholder="Número de tarjeta" class="w-full p-2 border border-gray-300 rounded">
+              <div class="flex space-x-2">
+                <input x-model="paymentData.expiry" type="text" placeholder="MM/AA" class="w-1/2 p-2 border border-gray-300 rounded">
+                <input x-model="paymentData.cvv" type="text" placeholder="CVC" class="w-1/2 p-2 border border-gray-300 rounded">
+              </div>
+            </div>
+            
+            <label class="flex items-center p-3 border border-gray-300 rounded" :class="{'border-[#8B4513]': paymentMethod === 'yappy'}">
+              <input type="radio" name="payment" value="yappy" @click="setPaymentMethod('yappy')" class="mr-2">
+              <span>YAPPY</span>
+            </label>
+            
+            <div x-show="paymentMethod === 'yappy'" class="p-4 bg-gray-50 rounded-lg mt-2">
+              <p class="text-sm text-gray-600 mb-2">Escanea el código QR con la app de YAPPY:</p>
+              <div class="bg-white p-4 rounded flex justify-center">
+                <img src="https://cdn.pixabay.com/photo/2021/10/26/08/28/qr-code-6744037_1280.png" class="h-32 w-32" alt="Código QR YAPPY">
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-2 gap-4">
+          <button @click="cartOpen = false" class="py-3 border border-gray-300 rounded-lg font-medium">Cancelar</button>
+          <button 
+            @click="placeOrder"
+            :disabled="paymentMethod === '' || cartItems.length === 0 || !customer.name || !customer.phone || (deliveryMethod==='delivery' && !customer.address)"
+            class="btn-primary py-3 rounded-lg font-medium"
+            :class="{'opacity-50 cursor-not-allowed': paymentMethod === '' || cartItems.length === 0}">
+            Completar Pedido
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Hero Section -->
+  <section class="hero flex items-center justify-center text-center relative pt-16">
+    <div class="container mx-auto px-4 py-16 relative z-10">
+      <h1 class="text-5xl md:text-6xl font-bold text-white mb-4">Bienvenido a Coffee Jones</h1>
+      <p class="text-xl text-white opacity-90 mb-8 max-w-2xl mx-auto">Donde cada sorbo cuenta una historia de sabor y pasión por el café de calidad</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#menu" class="btn-primary px-8 py-3 rounded-lg font-medium">Ver Menú</a>
+        <button @click="toggleCart" class="btn-secondary px-8 py-3 rounded-lg font-medium">Ordenar Ahora</button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- About Section -->
+  <section id="about" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-8 md:mb-0">
+          <img src="https://cdn.pixabay.com/photo/2015/07/12/14/26/coffee-842020_1280.jpg" class="rounded-lg shadow-lg w-full h-auto md:max-w-md" alt="Coffee Jones interior">
+        </div>
+        <div class="md:w-1/2 md:pl-12">
+          <h2 class="text-3xl font-bold mb-6 text-[#8B4513]">Nuestra Historia</h2>
+          <p class="text-gray-700 mb-4">Coffee Jones nació en 2020 de la pasión por el café de calidad y el deseo de crear un espacio acogedor donde la comunidad pudiera reunirse y disfrutar de momentos especiales.</p>
+          <p class="text-gray-700 mb-6">Seleccionamos cuidadosamente los mejores granos de café de productores locales y alrededor del mundo, asegurando que cada taza que servimos tenga un sabor excepcional.</p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-[#F5DEB3] p-4 rounded-lg text-center">
+              <i class="fas fa-coffee text-3xl text-[#8B4513] mb-2"></i>
+              <h3 class="font-medium mb-1">Café Premium</h3>
+              <p class="text-sm text-gray-700">Granos selectos de las mejores regiones</p>
+            </div>
+            <div class="bg-[#F5DEB3] p-4 rounded-lg text-center">
+              <i class="fas fa-award text-3xl text-[#8B4513] mb-2"></i>
+              <h3 class="font-medium mb-1">Calidad Garantizada</h3>
+              <p class="text-sm text-gray-700">Sabor y frescura en cada taza</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Menu Section -->
+  <section id="menu" class="py-16 bg-[#FFF8E7]">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Nuestro Menú</h2>
+      
+      <!-- Menu Categories -->
+      <div class="flex flex-nowrap overflow-x-auto pb-4 mb-8 border-b border-gray-300">
+        <div class="flex mx-auto">
+          <div @click="setCategory('Hot Coffee')" class="category-tab px-4 py-2 whitespace-nowrap" :class="{'active': activeCategory === 'Hot Coffee'}">Cafés Calientes</div>
+          <div @click="setCategory('Cold Coffee')" class="category-tab px-4 py-2 whitespace-nowrap" :class="{'active': activeCategory === 'Cold Coffee'}">Cafés Fríos</div>
+          <div @click="setCategory('Pastries')" class="category-tab px-4 py-2 whitespace-nowrap" :class="{'active': activeCategory === 'Pastries'}">Pastelería</div>
+          <div @click="setCategory('Snacks')" class="category-tab px-4 py-2 whitespace-nowrap" :class="{'active': activeCategory === 'Snacks'}">Snacks</div>
+        </div>
+      </div>
+      
+      <!-- Dynamic Menu Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <template x-for="item in filteredMenu" :key="item.id">
+          <div class="card bg-white">
+            <img :src="item.imageUrl" class="w-full h-48 object-cover" :alt="item.name">
+            <div class="p-4">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="text-xl font-medium" x-text="item.name"></h3>
+                <span class="font-bold text-[#8B4513]" x-text="`$${Number(item.price).toFixed(2)}`"></span>
+              </div>
+              <p class="text-gray-600 text-sm mb-4" x-text="item.description"></p>
+              <button @click="addToCart({id: item.id, name: item.name, price: Number(item.price), image: item.imageUrl, description: item.description})" class="text-[#8B4513] hover:underline flex items-center">
+                <i class="fas fa-plus-circle mr-2"></i> Agregar al carrito
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Social Media Section -->
+  <section id="social" class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Síguenos en Redes</h2>
+      
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- Instagram Feed -->
+        <div class="lg:w-1/2">
+          <h3 class="text-2xl font-medium mb-4 flex items-center">
+            <i class="fab fa-instagram text-[#8B4513] mr-2"></i> Instagram
+          </h3>
+          
+          <div class="swiper instaSwiper">
+            <div class="swiper-wrapper">
+              <template x-for="post in instagramPosts" :key="post.id">
+                <div class="swiper-slide">
+                  <div class="insta-post">
+                    <img :src="post.imageUrl" class="w-full h-64 object-cover rounded-lg" alt="Instagram post">
+                    <div class="overlay">
+                      <div class="text-white text-center">
+                        <i class="fas fa-heart text-xl"></i>
+                        <p class="text-sm mt-2">Ver en Instagram</p>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="mt-2 text-gray-700 text-sm" x-text="post.caption"></p>
+                </div>
+              </template>
+            </div>
+            <div class="swiper-pagination mt-4"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+          </div>
+        </div>
+        
+        <!-- Facebook Widget -->
+        <div class="lg:w-1/2">
+          <h3 class="text-2xl font-medium mb-4 flex items-center">
+            <i class="fab fa-facebook text-[#8B4513] mr-2"></i> Facebook
+          </h3>
+          
+          <div class="bg-gray-100 p-6 rounded-lg">
+            <div class="flex items-center mb-4">
+              <img src="./assets/logo-cj.svg" class="h-10 w-10 mr-3" alt="Coffee Jones Logo">
+              <div>
+                <h4 class="font-medium">Coffee Jones</h4>
+                <p class="text-gray-500 text-sm">Cafetería</p>
+              </div>
+              <button class="ml-auto bg-[#1877F2] text-white px-4 py-1 rounded text-sm">Seguir</button>
+            </div>
+            
+            <template x-for="post in facebookPosts" :key="post.id">
+              <div class="mb-4 border-b border-gray-300 pb-4">
+                <p class="text-gray-700 mb-3" x-text="post.message"></p>
+                <template x-if="post.imageUrl">
+                  <img :src="post.imageUrl" class="w-full h-48 object-cover rounded-lg" alt="Facebook post image">
+                </template>
+                <div class="flex items-center justify-between mt-3 text-gray-600">
+                  <div><i class="far fa-thumbs-up"></i> 45 Me gusta</div>
+                  <div><i class="far fa-comment"></i> 12 Comentarios</div>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+      
+      <div class="flex justify-center mt-10">
+        <a href="#" class="mx-2 text-3xl text-[#8B4513] hover:opacity-75"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="mx-2 text-3xl text-[#8B4513] hover:opacity-75"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="mx-2 text-3xl text-[#8B4513] hover:opacity-75"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="mx-2 text-3xl text-[#8B4513] hover:opacity-75"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 bg-[#F5DEB3]">
+    <div class="container mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Contáctanos</h2>
+      
+      <div class="flex flex-col md:flex-row gap-8">
+        <div class="md:w-1/2">
+          <h3 class="text-2xl font-medium mb-4">Ubicación</h3>
+          <div class="bg-white p-4 rounded-lg shadow-md">
+            <div class="aspect-w-16 aspect-h-9 mb-4">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3941.6814911669346!2d-79.53291572464618!3d8.969999839054407!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8faca8f1adb54483%3A0x448408a3561f464d!2sMiraflores%2C%20Panama%20City!5e0!3m2!1sen!2spa!4v1684451285147!5m2!1sen!2spa" class="w-full h-64 rounded-lg" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="space-y-2">
+              <p class="flex items-center"><i class="fas fa-map-marker-alt text-[#8B4513] mr-2"></i><span>Calle Principal #123, Ciudad de Panamá</span></p>
+              <p class="flex items-center"><i class="fas fa-phone text-[#8B4513] mr-2"></i><span>+507 123-4567</span></p>
+              <p class="flex items-center"><i class="fas fa-envelope text-[#8B4513] mr-2"></i><span>info@coffeejones.com</span></p>
+              <div class="pt-2">
+                <h4 class="font-medium mb-1">Horario de Atención:</h4>
+                <p>Lunes - Viernes: 7:00 AM - 8:00 PM</p>
+                <p>Sábados y Domingos: 8:00 AM - 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="md:w-1/2">
+          <h3 class="text-2xl font-medium mb-4">Envíanos un mensaje</h3>
+          <form class="bg-white p-6 rounded-lg shadow-md">
+            <div class="mb-4">
+              <label for="name" class="block mb-1 font-medium text-gray-700">Nombre</label>
+              <input type="text" id="name" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8B4513]">
+            </div>
+            <div class="mb-4">
+              <label for="email" class="block mb-1 font-medium text-gray-700">Email</label>
+              <input type="email" id="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8B4513]">
+            </div>
+            <div class="mb-4">
+              <label for="subject" class="block mb-1 font-medium text-gray-700">Asunto</label>
+              <input type="text" id="subject" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8B4513]">
+            </div>
+            <div class="mb-4">
+              <label for="message" class="block mb-1 font-medium text-gray-700">Mensaje</label>
+              <textarea id="message" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#8B4513]"></textarea>
+            </div>
+            <button type="submit" class="w-full btn-primary py-3 px-6 rounded-lg font-medium">Enviar Mensaje</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-[#3C2415] text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between mb-8">
+        <div class="mb-6 md:mb-0">
+          <h3 class="text-xl font-bold mb-4 flex items-center">
+            <img src="./assets/logo-cj.svg" class="h-8 w-8 mr-2" alt="Coffee Jones Logo">
+            Coffee Jones
+          </h3>
+          <p class="text-gray-300 max-w-xs">Comprometidos con servirte la mejor experiencia de café, en un ambiente acogedor y con ingredientes de primera calidad.</p>
+        </div>
+        
+        <div class="mb-6 md:mb-0">
+          <h4 class="font-bold mb-4">Enlaces Rápidos</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-300 hover:text-white">Inicio</a></li>
+            <li><a href="#menu" class="text-gray-300 hover:text-white">Menú</a></li>
+            <li><a href="#about" class="text-gray-300 hover:text-white">Nosotros</a></li>
+            <li><a href="#contact" class="text-gray-300 hover:text-white">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div class="mb-6 md:mb-0">
+          <h4 class="font-bold mb-4">Políticas</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-300 hover:text-white">Términos de Servicio</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white">Política de Privacidad</a></li>
+            <li><a href="#" class="text-gray-300 hover:text-white">Política de Cookies</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-bold mb-4">Newsletter</h4>
+          <p class="text-gray-300 mb-2">Suscríbete para recibir ofertas especiales</p>
+          <form class="flex">
+            <input type="email" placeholder="Tu email" class="px-3 py-2 rounded-l-lg focus:outline-none flex-grow bg-[#5D4037] border-none text-white placeholder-gray-400">
+            <button type="submit" class="bg-[#8B4513] text-white px-3 py-2 rounded-r-lg hover:bg-[#6D341A] transition">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 pt-6 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-400">© 2025 Coffee Jones. Todos los derechos reservados.</p>
+        <div class="flex space-x-4 mt-4 md:mt-0">
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "items": [
+    {
+      "id": "hot1",
+      "category": "Hot Coffee",
+      "name": "Americano",
+      "description": "Rich espresso and hot water.",
+      "price": 3.5,
+      "imageUrl": "https://cdn.pixabay.com/photo/2020/01/30/21/24/coffee-4807323_1280.jpg"
+    },
+    {
+      "id": "hot2",
+      "category": "Hot Coffee",
+      "name": "Latte",
+      "description": "Espresso with steamed milk.",
+      "price": 3.75,
+      "imageUrl": "https://cdn.pixabay.com/photo/2015/05/31/12/14/coffee-791439_1280.jpg"
+    },
+    {
+      "id": "hot3",
+      "category": "Hot Coffee",
+      "name": "Cappuccino",
+      "description": "Espresso with equal parts steamed milk and foam.",
+      "price": 3.5,
+      "imageUrl": "https://cdn.pixabay.com/photo/2021/11/21/20/56/cappuccino-6815137_1280.jpg"
+    },
+
+    {
+      "id": "cold1",
+      "category": "Cold Coffee",
+      "name": "Iced Coffee",
+      "description": "Freshly brewed coffee served over ice.",
+      "price": 3.25,
+      "imageUrl": "https://cdn.pixabay.com/photo/2017/08/07/22/57/coffee-2608864_1280.jpg"
+    },
+    {
+      "id": "cold2",
+      "category": "Cold Coffee",
+      "name": "Cold Brew",
+      "description": "Slow-steeped cold brew for a smooth flavor.",
+      "price": 4.0,
+      "imageUrl": "https://cdn.pixabay.com/photo/2016/09/01/19/07/coffee-1637122_1280.jpg"
+    },
+    {
+      "id": "cold3",
+      "category": "Cold Coffee",
+      "name": "Frappuccino",
+      "description": "Blended iced coffee topped with cream.",
+      "price": 4.75,
+      "imageUrl": "https://cdn.pixabay.com/photo/2020/05/05/20/34/coffee-5135192_1280.jpg"
+    },
+
+    {
+      "id": "pastry1",
+      "category": "Pastries",
+      "name": "Croissant",
+      "description": "Flaky, buttery pastry.",
+      "price": 2.75,
+      "imageUrl": "https://cdn.pixabay.com/photo/2016/01/27/09/19/croissants-1164147_1280.jpg"
+    },
+    {
+      "id": "pastry2",
+      "category": "Pastries",
+      "name": "Chocolate Muffin",
+      "description": "Moist muffin with dark chocolate chunks.",
+      "price": 3.0,
+      "imageUrl": "https://cdn.pixabay.com/photo/2016/03/27/21/59/bread-1284438_1280.jpg"
+    },
+    {
+      "id": "pastry3",
+      "category": "Pastries",
+      "name": "Cheesecake",
+      "description": "Classic New York-style cheesecake.",
+      "price": 4.5,
+      "imageUrl": "https://cdn.pixabay.com/photo/2021/02/08/12/40/desert-5994702_1280.jpg"
+    },
+
+    {
+      "id": "snack1",
+      "category": "Snacks",
+      "name": "Chicken Sandwich",
+      "description": "Whole grain bread, chicken, lettuce, tomato, house dressing.",
+      "price": 5.75,
+      "imageUrl": "https://cdn.pixabay.com/photo/2017/03/31/18/02/sandwich-2191855_1280.jpg"
+    },
+    {
+      "id": "snack2",
+      "category": "Snacks",
+      "name": "Fruit Bowl",
+      "description": "Seasonal fresh fruits with honey and granola.",
+      "price": 4.25,
+      "imageUrl": "https://cdn.pixabay.com/photo/2021/02/08/12/39/smoothie-5994693_1280.jpg"
+    },
+    {
+      "id": "snack3",
+      "category": "Snacks",
+      "name": "Yogurt Parfait",
+      "description": "Greek yogurt layered with fruits and house granola.",
+      "price": 3.95,
+      "imageUrl": "https://cdn.pixabay.com/photo/2022/02/12/13/18/granola-7008541_1280.jpg"
+    }
+  ]
+}

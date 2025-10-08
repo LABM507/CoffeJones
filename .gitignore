@@ -1,0 +1,23 @@
+# General
+.DS_Store
+Thumbs.db
+*.log
+
+# Node/Tools (just in case)
+node_modules/
+dist/
+build/
+.cache/
+.vscode/
+.idea/
+
+# Env/Secrets
+.env
+.env.*
+
+# Static servers
+/.vercel
+/.netlify
+
+# Cloudflare Wrangler
+/.wrangler/
