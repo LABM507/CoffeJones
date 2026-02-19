@@ -319,7 +319,7 @@
         <div x-show="cartItems.length > 0" class="space-y-4">
           <template x-for="(item, index) in cartItems" :key="index">
             <div class="flex border-b border-gray-200 pb-4">
-              <img :src="item.image" class="w-20 h-20 object-cover rounded-lg" :alt="item.name">
+              <img :src="item.imageUrl" class="w-20 h-20 object-cover rounded-lg" :alt="item.name">
               <div class="ml-4 flex-grow">
                 <div class="flex justify-between">
                   <h4 class="font-medium" x-text="item.name"></h4>
